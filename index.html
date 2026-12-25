@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Fieldwork is an accessible, local-only fictional freelancer management demo.">
+ <meta name="color-scheme" content="light"><title>Fieldwork — Freelancer studio</title>
+ <link rel="stylesheet" href="./styles.css">
+<link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
+<body>
+ <a class="skip" href="#main">Skip to content</a>
+ <div class="shell">
+ <aside class="sidebar" aria-label="Workspace">
+  <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true"><img src="./mark.svg" alt="" width="42" height="42"></span><span><strong>Fieldwork</strong><small>FREELANCE STUDIO</small></span></a>
+  <div class="workspace-tag"><span class="workspace-avatar">FW</span><span>My demo studio<small>Personal workspace</small></span></div>
+  <nav aria-label="Primary navigation">
+   <span class="nav-label">WORKSPACE</span>
+   <a href="#dashboard" data-view="dashboard"><span aria-hidden="true">◈</span>Overview</a>
+   <a href="#clients" data-view="clients"><span aria-hidden="true">◎</span>Clients</a>
+   <a href="#projects" data-view="projects"><span aria-hidden="true">▦</span>Projects</a>
+   <a href="#milestones" data-view="milestones"><span aria-hidden="true">◇</span>Milestones</a>
+   <a href="#time" data-view="time"><span aria-hidden="true">◷</span>Time log</a>
+   <a href="#invoices" data-view="invoices"><span aria-hidden="true">≡</span>Invoice drafts</a>
+   <span class="nav-label extra-nav">INSIGHTS &amp; TOOLS</span>
+   <a href="#deadlines" data-view="deadlines"><span aria-hidden="true">▣</span>Deadline planner</a>
+   <a href="#activity" data-view="activity"><span aria-hidden="true">↻</span>Work history</a>
+   <a href="#reports" data-view="reports"><span aria-hidden="true">▥</span>Reports &amp; export</a>
+   <a href="#data" data-view="data"><span aria-hidden="true">⊡</span>Data manager</a>
+  </nav>
+  <div class="side-foot"><div class="demo-badge"><span></span> LOCAL DEMO</div><p>No account. No live billing. Just a sandbox for studio operations.</p><button class="reset" id="reset" type="button">↻ Reset sample data</button><a href="https://github.com/Vikram-Pagadala/freelancer-management-system" class="source">View source ↗</a></div>
+ </aside>
+ <main class="main" id="main" tabindex="-1">
+  <header class="topbar"><div><span>Studio workspace</span><b>/</b><span id="crumb">Overview</span></div><span class="date-tag" id="date"></span><span class="avatar" aria-label="Demo user">D</span></header>
+  <div class="content">
+   <div class="notice" role="note"><b>✳ &nbsp; Fictional demo</b><span>Use sample client labels only. Changes stay in this browser; no invoices are sent or charged.</span></div>
+   <div id="content"></div>
+  </div>
+  <footer>Fieldwork &nbsp; · &nbsp; MIT-licensed open-source demo &nbsp; · &nbsp; No backend, accounts or payments.</footer>
+ </main>
+ </div>
+ <dialog id="dialog" aria-labelledby="dialog-title"><form id="dialog-form" novalidate><header><div><small>FIELDWORK / DEMO</small><h2 id="dialog-title">Edit record</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></header><div id="form-fields"></div><p id="form-error" class="error" role="alert"></p><div class="dialog-actions"><button id="cancel" type="button" class="secondary">Cancel</button><button id="submit" type="submit" class="primary">Save</button></div></form></dialog>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <script type="module" src="./app.js"></script>
+</body>
+</html>
