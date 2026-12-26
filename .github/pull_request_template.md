@@ -1,9 +1,9 @@
-## What changed and why?
+## What changed?
 
-## Test results
-- [ ] Node tests pass (`node --test`).
-- [ ] Relevant live-browser and mobile/keyboard flows checked where possible.
-- [ ] Docs updated as needed.
-- [ ] Only fictional records; no personal data, secrets, real transactions, or production claims.
+## Why?
 
-Link any relevant Discussion or Issue.
+## Verification
+- [ ] npm test and npm run check pass.
+- [ ] Tested relevant browser workflows and keyboard/mobile access.
+- [ ] Documentation updated if needed.
+- [ ] No real client data, payment info, secrets or network transmission.
