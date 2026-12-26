@@ -2,12 +2,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from './model.js';
 const base='2026-12-26', sample=()=>M.seed(base);
-test('seed has linked fictional sample records and correct metrics',()=>{
+test('seed has linked sample records and correct metrics',()=>{
  const s=sample();assert.equal(s.clients.length,3);assert.ok(s.clients.every(c=>c.name.startsWith('Demo Client')));
  assert.deepEqual(M.metrics(s),{active:2,clients:3,openMilestones:4,minutes:840,unbilledCents:119500,invoiceCents:13000,ready:1});
 });
 test('client, project and milestone CRUD protects references',()=>{
- let s=sample();assert.throws(()=>M.saveClient(s,{name:'Real client',category:'Design'}),/fictional/);
+ let s=sample();assert.throws(()=>M.saveClient(s,{name:'Real client',category:'Design'}),/sample/);
  s=M.saveClient(s,{name:'Demo Client — Test',category:'Example'});let c=s.clients.at(-1);
  s=M.saveProject(s,{clientId:c.id,name:'Demo project',due:base,status:'Planning',rateCents:8500});let p=s.projects.at(-1);
  assert.throws(()=>M.deleteClient(s,c.id),/linked/);
@@ -40,7 +40,7 @@ test('integer cents round by line; invoice snapshots and lock prevent duplicate 
 });
 test('local persistence and unavailable/corrupt storage recovery',()=>{
  const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
- const s=M.saveClient(sample(),{name:'Demo Client — New',category:'Fictional'});
+ const s=M.saveClient(sample(),{name:'Demo Client — New',category:'Sample'});
  assert.equal(M.persist(s,storage),true);assert.deepEqual(M.loadState(storage),s);
  assert.equal(M.loadState({getItem:()=>'{'}).clients.length,3);assert.equal(M.persist(s,null),false);
 });
@@ -50,7 +50,7 @@ test('application entry module renders all ten views with synthetic records',asy
  globalThis.document={getElementById:element,querySelectorAll:()=>[],title:''};
  globalThis.location={hash:'#dashboard'};
  globalThis.window={localStorage:{getItem:()=>null,setItem(){}},addEventListener:(name,fn)=>events[name]=fn};
- try{await import('./app.js');assert.match(element('content').innerHTML,/Studio overview/);
+ try{await import('./app.js');assert.match(element('content').innerHTML,/Studio overview/);assert.match(element('content').innerHTML,/Time by project/);assert.match(element('content').innerHTML,/Milestone status/);assert.match(element('content').innerHTML,/Project progress/);assert.match(element('content').innerHTML,/freelancer-management-system\/discussions/);
   for(const [view,expected] of [['clients','Demo Client'],['projects','Brand refresh'],['milestones','Discovery'],['time','Brand research'],['invoices','INV-019'],['deadlines','Deadline planner'],['activity','Sample dataset initialized'],['reports','Project operational report'],['data','Local workspace inventory']]){
     location.hash='#'+view;events.hashchange();assert.match(element('content').innerHTML,new RegExp(expected));
   }
@@ -95,4 +95,30 @@ test('CSV report has stable headers, integer cents, escaped quotes and neutraliz
  assert.ok(csv.includes("\"'=1, \"\"demo\"\"\""));
  assert.ok(csv.includes(',300,42500,0,0'));
  assert.ok(csv.endsWith('\r\n'));
+});
+
+test('first-visit walkthrough opens, advances, closes, persists, reopens and links to a working area',async()=>{
+ const {readFileSync:read}=await import('node:fs'),{runInNewContext}=await import('node:vm');
+ const module={exports:{}};runInNewContext(read('./tour.js','utf8'),{module});
+ const {config,init}=module.exports,html=read('./index.html','utf8');
+ assert.ok(config.steps.length>=5);assert.ok(html.includes('src="./tour.js"'));
+ for(const step of config.steps)assert.ok(html.includes(config.mode==='button'?'data-view="'+step[2]+'"':'href="#'+step[2]+'"'),step[2]);
+ const store=new Map(),win={localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},location:{}};
+ function build(){
+  const map=new Map(),found=[];
+  function node(id){
+   if(!map.has(id)){const handlers={};map.set(id,{id,open:false,events:handlers,textContent:'',disabled:false,focus(){this.focused=true},addEventListener(type,fn){handlers[type]=fn},click(){this.clicked=true;handlers.click?.()},showModal(){this.open=true},close(){this.open=false;handlers.close?.()}})}
+   return map.get(id);
+  }
+  const body=node('body');const doc={body,activeElement:body,getElementById:node,querySelector(sel){found.push(sel);return node(sel)}};
+  return {doc,node,found};
+ }
+ let {doc,node,found}=build();const tour=init(doc,win),dialog=node('tour-dialog');
+ assert.equal(dialog.open,true);assert.equal(node('tour-back').disabled,true);assert.equal(node('tour-heading').textContent,config.steps[0][0]);
+ node('tour-next').click();assert.equal(tour.current(),1);node('tour-back').click();assert.equal(tour.current(),0);
+ node('tour-skip').click();assert.equal(dialog.open,false);assert.equal(store.get(config.key),'seen');
+ ({doc,node,found}=build());init(doc,win);assert.equal(node('tour-dialog').open,false);node('tour-open').click();assert.equal(node('tour-dialog').open,true);
+ node('tour-next').click();node('tour-explore').click();assert.equal(node('tour-dialog').open,false);assert.ok(found[0].includes(config.steps[1][2]));
+ node('tour-open').click();for(let i=0;i<config.steps.length;i++)node('tour-next').click();assert.equal(node('tour-dialog').open,false);
+ node('tour-open').click();let prevented=false;node('tour-dialog').events.cancel({preventDefault(){prevented=true}});assert.ok(prevented);assert.equal(node('tour-dialog').open,false);
 });

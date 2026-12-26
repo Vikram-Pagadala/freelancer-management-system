@@ -7,3 +7,36 @@
 @media(max-width:700px){.sidebar{overflow:visible;gap:13px}.extra-nav{display:none}.sidebar nav a{padding:9px 10px}.shortcuts{gap:9px}.shortcuts a{padding:12px}.feature-guide{grid-template-columns:1fr;gap:10px;padding:18px 34px}}
 
 .brand img[src="./mark.svg"]{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;}
+
+/* First-visit walkthrough */
+.tour-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tour-open{white-space:nowrap;font-weight:700;font-size:12px;padding:8px 11px}
+dialog.product-tour{position:fixed;inset:0;margin:auto;box-sizing:border-box;background:#fff;color:#203331;border:1px solid #dae6dd;border-radius:16px;padding:24px;max-width:min(490px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 20px 65px #102a3555}
+dialog.product-tour::backdrop{background:#172e3b98;backdrop-filter:blur(3px)}
+.product-tour .tour-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.product-tour .tour-eyebrow{font-size:10px;letter-spacing:1px;font-weight:800;color:#476b61}
+.product-tour .tour-progress{font-size:12px;color:#52716b;margin:16px 0 5px}
+.product-tour h2{color:#203331;margin:6px 0 10px;line-height:1.2;font-size:25px;letter-spacing:-.65px}
+.product-tour #tour-description{font-size:14px;line-height:1.65;margin:0 0 16px;color:#415953}
+.product-tour button{font:inherit;font-size:13px;font-weight:700;padding:10px 11px;border-radius:8px;border:1px solid #d3dfd6;cursor:pointer;min-height:40px}
+.product-tour button:focus-visible,.product-tour h2:focus-visible{outline:3px solid #a47b1d;outline-offset:3px}
+.product-tour .tour-dismiss{background:transparent;color:#4b655c;border-color:transparent}
+.product-tour .tour-explore{background:#edf5ef;color:#24574a;text-align:left;border-color:#d7e7dd}
+.product-tour .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ebefea;margin-top:23px;padding-top:18px}
+.product-tour .tour-actions>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.product-tour .tour-back{background:#fff;color:#385d52}.product-tour .tour-back:disabled{opacity:.45;cursor:not-allowed}
+.product-tour .tour-next{background:#254f43;color:white;border-color:#254f43}
+@media(max-width:500px){dialog.product-tour{padding:18px}.product-tour h2{font-size:22px}.product-tour .tour-actions{gap:7px}.product-tour button{font-size:12px;padding:8px}.tour-header-actions{gap:6px}}
+
+/* Original studio illustration and welcome. */
+.welcome-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,235px);gap:22px;align-items:center;margin:18px 0 24px;padding:23px 26px;background:linear-gradient(116deg,#e9efe4,#fff);border:1px solid #dce7dc;border-radius:15px;overflow:hidden;color:#315b41}
+.welcome-copy{min-width:0}.welcome-kicker{font-size:10px;letter-spacing:1.3px;font-weight:800;color:#315b41;display:block;margin-bottom:8px}
+.welcome-hero h2{font-size:clamp(23px,3vw,32px);font-weight:760;line-height:1.14;letter-spacing:-.9px;margin:0 0 9px;color:#315b41}
+.welcome-hero p{line-height:1.6;font-size:13px;color:#49635a;margin:0 0 16px;max-width:620px}
+.hero-art{width:100%;height:auto;max-height:155px;object-fit:contain;max-width:235px;justify-self:end}
+.discussion-link{display:inline-block;padding:9px 12px;border-radius:8px;background:#315b41;color:#fff;text-decoration:none;font-size:12px;font-weight:750;line-height:1.4;white-space:normal}
+.discussion-link:hover{text-decoration:underline}footer a{overflow-wrap:anywhere;text-decoration:underline}.topbar{flex-wrap:wrap}
+@media(max-width:760px){.welcome-hero{grid-template-columns:minmax(0,1fr) minmax(90px,155px);gap:10px;padding:16px;margin-top:15px}.welcome-hero .hero-art{max-width:155px;max-height:120px}.welcome-hero h2{font-size:23px}}
+@media(max-width:460px){.welcome-hero{grid-template-columns:1fr;gap:12px;padding:16px}.welcome-hero .hero-art{justify-self:center;width:100%;max-width:155px;max-height:103px;order:-1}.welcome-hero h2{font-size:24px}.discussion-link{display:block;text-align:center}.topbar>div{flex:1 1 100%;white-space:normal;gap:7px}}
+
+@media(max-width:480px){.topbar #tour-open{max-width:calc(100% - 55px)}.chart-row{grid-template-columns:minmax(60px,1fr) minmax(40px,1.2fr) max-content}.chart-row span{overflow-wrap:anywhere}.mini-row{min-width:0}.mini-row>div:first-child{overflow-wrap:anywhere}.head p{overflow-wrap:anywhere}}

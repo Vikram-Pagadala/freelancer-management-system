@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="description" content="Fieldwork is an accessible, local-only fictional freelancer management demo.">
+ <meta name="description" content="Fieldwork is an accessible, local-only freelancer management demo with sample records.">
  <meta name="color-scheme" content="light"><title>Fieldwork — Freelancer studio</title>
  <link rel="stylesheet" href="./styles.css">
 <link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
@@ -29,16 +29,24 @@
   <div class="side-foot"><div class="demo-badge"><span></span> LOCAL DEMO</div><p>No account. No live billing. Just a sandbox for studio operations.</p><button class="reset" id="reset" type="button">↻ Reset sample data</button><a href="https://github.com/Vikram-Pagadala/freelancer-management-system" class="source">View source ↗</a></div>
  </aside>
  <main class="main" id="main" tabindex="-1">
-  <header class="topbar"><div><span>Studio workspace</span><b>/</b><span id="crumb">Overview</span></div><span class="date-tag" id="date"></span><span class="avatar" aria-label="Demo user">D</span></header>
+  <header class="topbar"><div><span>Studio workspace</span><b>/</b><span id="crumb">Overview</span></div><span class="date-tag" id="date"></span><button id="tour-open" type="button" class="secondary">? Explore guide</button><span class="avatar" aria-label="Demo user">D</span></header>
   <div class="content">
-   <div class="notice" role="note"><b>✳ &nbsp; Fictional demo</b><span>Use sample client labels only. Changes stay in this browser; no invoices are sent or charged.</span></div>
+   <div class="notice" role="note"><b>✳ &nbsp; Sample-data workspace</b><span>Use sample client labels only. Changes stay in this browser; no invoices are sent or charged.</span></div>
    <div id="content"></div>
   </div>
-  <footer>Fieldwork &nbsp; · &nbsp; MIT-licensed open-source demo &nbsp; · &nbsp; No backend, accounts or payments.</footer>
+  <footer>Fieldwork &nbsp; · &nbsp; MIT-licensed open-source demo &nbsp; · &nbsp; No backend, accounts or payments. &nbsp; · &nbsp; <a href="https://github.com/Vikram-Pagadala/freelancer-management-system/discussions">GitHub Discussions · share ideas ↗</a></footer>
  </main>
  </div>
  <dialog id="dialog" aria-labelledby="dialog-title"><form id="dialog-form" novalidate><header><div><small>FIELDWORK / DEMO</small><h2 id="dialog-title">Edit record</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></header><div id="form-fields"></div><p id="form-error" class="error" role="alert"></p><div class="dialog-actions"><button id="cancel" type="button" class="secondary">Cancel</button><button id="submit" type="submit" class="primary">Save</button></div></form></dialog>
  <div id="toast" role="status" aria-live="polite"></div>
  <script type="module" src="./app.js"></script>
+<dialog id="tour-dialog" class="product-tour" aria-labelledby="tour-heading" aria-describedby="tour-description">
+ <div class="tour-top"><span class="tour-eyebrow">WELCOME GUIDE · FIELDWORK</span><button id="tour-close" type="button" class="tour-dismiss" aria-label="Close walkthrough">×</button></div>
+ <p id="tour-progress" class="tour-progress" aria-live="polite">Step 1</p>
+ <h2 id="tour-heading" tabindex="-1"></h2><p id="tour-description"></p>
+ <button id="tour-explore" type="button" class="tour-explore">Open this area ↗</button>
+ <div class="tour-actions"><button id="tour-skip" type="button" class="tour-dismiss">Skip guide</button><div><button id="tour-back" type="button" class="tour-back">← Back</button><button id="tour-next" type="button" class="tour-next">Next →</button></div></div>
+</dialog>
+<script src="./tour.js" defer></script>
 </body>
 </html>

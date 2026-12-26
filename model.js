@@ -1,4 +1,4 @@
-/** Local-only, fictional freelancer workspace domain model. Currency: USD cents. */
+/** Local-only, sample freelancer workspace domain model. Currency: USD cents. */
 export const VERSION=1, STORAGE_KEY='freelance-studio.v1';
 export const PROJECT_STATUS=['Active','Planning','Completed','Paused'];
 export const MILESTONE_STATUS=['To do','In progress','Done'];
@@ -63,7 +63,7 @@ export function seed(base=today()){
 }
 export function saveClient(state,fields,id=null){
   const s=copy(state); const name=required(fields.name,'Client label',60);
-  if(!/^Demo Client\b/i.test(name))fail('Start fictional client labels with “Demo Client”.');
+  if(!/^Demo Client\b/i.test(name))fail('Start sample client labels with “Demo Client”.');
   const category=required(fields.category,'Category',40);
   if(s.clients.some(c=>c.name.toLowerCase()===name.toLowerCase()&&c.id!==id))fail('A demo client with this label already exists.');
   if(id)Object.assign(get(s.clients,id,'Client'),{name,category});else s.clients.push({id:next(s,'CLI'),name,category});
