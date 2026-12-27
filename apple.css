@@ -1,0 +1,112 @@
+:root{--a-bg:#F5F5F7;--a-surface:#FFFFFF;--a-text:#1D1D1F;--a-accent:#0071E3;--a-muted:#54545b;--a-line:#d5d5db;--a-soft:#e9edf5;--a-button-text:#fff;--a-glass:rgba(255,255,255,.92);color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif!important}
+:root[data-theme=dark]{--a-bg:#000000;--a-surface:#1C1C1E;--a-text:#F5F5F7;--a-accent:#0A84FF;--a-muted:#b2b2bb;--a-line:#434349;--a-soft:#28282d;--a-button-text:#000;--a-glass:rgba(28,28,30,.92);color-scheme:dark}
+html,body{background:var(--a-bg)!important;color:var(--a-text)!important;font-family:inherit!important;scroll-padding-top:90px;overflow-wrap:anywhere}
+body *{box-sizing:border-box}
+body a{color:var(--a-accent)}
+body :is(p,small,.sub,.muted,.eyebrow,.welcome-kicker,.workspace-kicker,.stat-top,.insight-note,.nav-label){color:var(--a-muted)!important}
+body :is(h1,h2,h3,h4,strong,b,summary,legend,label,th,td){color:var(--a-text)}
+body :is(.panel,.card,.stat,.metric,.insight-card,.workflow,.welcome-hero,.hero,.welcome-strip,.entry-card,.workspace-login-card,.workspace-intro,.workspace-entry,.entry-overview,.banner,.notice,.shortcuts a,.contractor,.summary,.mini-row,.workspace-tag,.workspace-account,#appointment-panel,dialog){background:var(--a-surface)!important;color:var(--a-text)!important;border-color:var(--a-line)!important;box-shadow:none!important;border-radius:16px}
+body :is(.sidebar,.topbar,body>header,.apple-rail,.apple-bottom){background:var(--a-glass)!important;color:var(--a-text)!important;backdrop-filter:blur(18px);border-color:var(--a-line)!important}
+body :is(.primary,button[type=submit],#workspace-login-form button){background:var(--a-accent)!important;color:var(--a-button-text)!important;border-color:var(--a-accent)!important}
+body :is(button,input,select,textarea){font:inherit;min-height:44px;max-width:100%;border-radius:10px;border-color:var(--a-line)}
+body :is(input,select,textarea){background:var(--a-surface)!important;color:var(--a-text)!important;border:1px solid var(--a-line)!important}
+body :is(.secondary,.outline,.text-button,.icon-button,.apple-control,button:not(.primary):not([type=submit])){background:var(--a-surface);color:var(--a-accent);border:1px solid var(--a-line)}
+body :is(.badge,.status,.avatar,.workspace-avatar,.project-dot,.stat-icon,.mini-right,.date-tag,.demo-badge,.flow-step,.summary){color:var(--a-text)!important;background:var(--a-soft)!important}
+body :is(.chart-bar,.insight-track,.progress){background:var(--a-soft)!important}
+body :is(.chart-bar span,.insight-fill,.progress span){background:var(--a-accent)!important}
+body .chart-row b,body .insight-label strong{color:var(--a-text)!important}
+body :is(.error,#login-error,#workspace-login-error,#form-error){color:#b32628!important}html[data-theme=dark] body :is(.error,#login-error,#workspace-login-error,#form-error){color:#ffb4ac!important}
+body :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--a-accent)!important;outline-offset:3px}
+body button{cursor:pointer}
+body :is(.apple-control,.apple-rail a,.apple-bottom a,.apple-bottom button,.apple-nav-link){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;white-space:normal}
+body :is(.apple-rail,.apple-bottom) a[aria-current],body .sidebar a[aria-current]{background:var(--a-soft)!important;color:var(--a-accent)!important}
+body .apple-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body .apple-tools .apple-control{font-size:13px}
+body .apple-rail{position:fixed;left:0;top:0;bottom:0;width:225px;z-index:30;overflow:auto;padding:18px 12px;border-right:1px solid var(--a-line);display:flex;flex-direction:column;gap:6px}
+body .apple-rail a{justify-content:start}
+body .apple-rail .apple-brand{display:flex;align-items:center;gap:10px;padding:6px 8px 20px;color:var(--a-text)}
+body .apple-rail img{width:38px;height:38px}
+body.apple-siteops:not(.workspace-locked){padding-left:225px}
+body.apple-siteops:not(.workspace-locked) > header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:9px;padding:12px 22px}
+body.apple-siteops .workflow-nav{display:none}
+body.apple-siteops main{max-width:1600px;padding:clamp(14px,2vw,38px);margin:auto}
+body.apple-siteops header>.brand{display:none}
+body .sidebar{border-right:1px solid var(--a-line)}
+body .sidebar :is(a,.brand,.reset,.source,.workspace-tag){color:var(--a-text)!important}
+body .sidebar nav a[aria-current=page]{color:var(--a-accent)!important}
+body .topbar{position:sticky!important;top:0;z-index:20;flex-wrap:wrap;min-height:62px}
+body .head h1,body main h1{letter-spacing:-.035em}
+body .head{margin-bottom:12px}
+body .content{max-width:1700px;margin:auto;padding:clamp(14px,2.5vw,36px)}
+body .welcome-hero,body .hero{padding:clamp(16px,2vw,32px)!important}
+body .apple-bottom{display:none}
+body.apple-collapsed .apple-rail{width:78px}
+body.apple-collapsed.apple-siteops:not(.workspace-locked){padding-left:78px}
+body.apple-collapsed .apple-label{display:none}
+body.apple-collapsed .shell{grid-template-columns:78px minmax(0,1fr)!important}
+body.apple-collapsed .sidebar{width:78px!important;padding:12px 7px!important;overflow:auto}
+body.apple-collapsed .sidebar .brand>span:last-child,body.apple-collapsed .sidebar .workspace-tag,body.apple-collapsed .sidebar .side-foot,body.apple-collapsed .sidebar .nav-label{display:none}
+body.apple-collapsed .sidebar nav a{font-size:0!important;justify-content:center}
+body.apple-collapsed .sidebar nav a span{font-size:20px!important}
+body .apple-modal{width:min(92vw,570px);padding:22px;max-height:84dvh;overflow:auto;color:var(--a-text);border:1px solid var(--a-line);background:var(--a-surface);border-radius:18px}
+body .apple-modal::backdrop,body dialog::backdrop{background:rgba(0,0,0,.44);backdrop-filter:blur(4px)}
+body .apple-modal .apple-list{display:grid;gap:7px;margin:12px 0}
+body .apple-modal .apple-list a{padding:12px;border:1px solid var(--a-line);border-radius:9px;min-height:44px;text-decoration:none;display:block}
+body .apple-modal header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;color:var(--a-text)}
+body .apple-modal :is(input,select){width:100%;padding:10px}
+body .apple-modal .apple-table-choice label{display:flex;align-items:center;gap:8px}
+body .apple-modal input[type=checkbox]{width:24px;min-height:24px}
+body #dialog:not(.apple-modal){position:fixed;inset:0 0 0 auto;margin:0;width:min(100vw,520px);height:100dvh;max-height:none;border-radius:18px 0 0 18px}
+body .apple-table-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0;color:var(--a-text)}
+body .apple-table-tools input{min-width:0;max-width:220px;padding:8px}
+body .apple-table-tools button{padding:8px 10px}
+body table{color:var(--a-text);background:var(--a-surface);border-color:var(--a-line)}
+body th{position:sticky;top:0;background:var(--a-surface)!important;z-index:1}
+body td{border-color:var(--a-line)!important}
+body [hidden]{display:none!important}
+body .apple-sort{font-size:inherit;padding:4px;border:none!important;color:var(--a-text)!important;background:transparent!important}
+body .apple-chart-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+body .apple-chart-tools button{padding:8px}
+body .apple-chart-row{cursor:pointer}
+body .apple-chart-row:focus-visible{outline:3px solid var(--a-accent)}
+body .apple-widget-hidden{display:none!important}
+body .apple-draft-note{color:var(--a-muted);font-size:12px}
+@media (768px <= width < 1024px){body.apple-siteops:not(.workspace-locked){padding-left:78px}body .apple-rail{width:78px}body .apple-rail .apple-label{display:none}body.apple-fieldwork .shell{display:grid!important;grid-template-columns:78px minmax(0,1fr)!important}body.apple-fieldwork .sidebar{width:78px!important;padding:12px 6px!important;position:sticky!important;top:0;height:100vh!important;overflow:auto!important}body.apple-fieldwork .sidebar .brand>span:last-child,body.apple-fieldwork .sidebar .workspace-tag,body.apple-fieldwork .sidebar .side-foot,body.apple-fieldwork .sidebar .nav-label{display:none!important}body.apple-fieldwork .sidebar nav{display:flex!important;flex-direction:column!important}body.apple-fieldwork .sidebar nav a{font-size:0!important;justify-content:center;min-height:44px}body.apple-fieldwork .sidebar nav a span{font-size:20px!important}body.apple-fieldwork #nav-toggle{display:none!important}}
+@media(max-width:767px){body.apple-siteops:not(.workspace-locked){padding-left:0}body .apple-rail,body.apple-fieldwork .sidebar{display:none!important}body.apple-fieldwork .shell{display:block!important}body .apple-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;padding:4px 5px max(4px,env(safe-area-inset-bottom));justify-content:space-around;z-index:100;border-top:1px solid var(--a-line)}body.apple-fieldwork:has(#workspace[hidden]) .apple-bottom,body.workspace-locked .apple-bottom{display:none!important}body .apple-bottom :is(a,button){flex:1;flex-direction:column;font-size:11px;padding:5px 2px;min-height:52px;gap:1px;line-height:1.15}body .apple-bottom .apple-icon{font-size:18px}body main{padding-bottom:90px!important}body .apple-tools{gap:4px}body .apple-tools .apple-control{padding:5px 9px}body .apple-table-tools input{width:100%;max-width:none}body .table-scroll,body .tablewrap{overflow:visible!important}body table,body table tbody,body table tr{display:block!important;min-width:0!important;width:100%!important}body table thead{position:absolute;clip-path:inset(50%);width:1px!important;height:1px!important;overflow:hidden}body table tr{margin:8px 0;border:1px solid var(--a-line);border-radius:12px;padding:6px 10px}body table td{display:grid!important;grid-template-columns:minmax(85px,36%) minmax(0,1fr);gap:8px;white-space:normal!important;overflow-wrap:anywhere;padding:7px!important;min-width:0!important}body table td:before{content:attr(data-label);color:var(--a-muted);font-weight:600;font-size:12px}body table td[colspan]{display:block!important}body table td.apple-col-hidden,body table tr[hidden]{display:none!important}body .grid,body .dashboard,body .stats,body .metrics,body .insights{grid-template-columns:minmax(0,1fr)!important}body .topbar{position:sticky!important}body .topbar .date-tag{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+body :is(.entry-intro,.entry-intro li,.access-details,.workflow li a,.workspace-account,.workspace-login-card #workspace-use-account,.workspace-intro,.workspace-entry,.workspace-guide-copy,.table-scroll,.tablewrap,.chart,.insight-card,.map-marker){background:var(--a-surface)!important;color:var(--a-text)!important;border-color:var(--a-line)!important}
+body :is(.entry-intro h1,.entry-card h2,.workspace-login-card h2,.workspace-intro h1,.workspace-intro .workspace-kicker,.hero h1,.hero h2,.banner h2,.banner small,.brand small,.brand strong,#appointment-panel h2,#appointment-panel h3,#appointment-panel label){color:var(--a-text)!important}
+body :is(.entry-intro p,.workspace-intro p,.workspace-login-card p,.workspace-privacy,#appointment-panel p,.mini-row small,.workspace-tag small,.side-foot p,.workspace-account p){color:var(--a-muted)!important}
+body :is(.sidebar nav a:hover,.workflow li a:hover,.shortcuts a:hover,.secondary:hover,.outline:hover){background:var(--a-soft)!important;color:var(--a-accent)!important}
+body :is(.discussion-link,.tour-next,#workspace-guide-next,.hero .primary,.banner button){background:var(--a-accent)!important;color:var(--a-button-text)!important}
+body :is(.tour-explore,.tour-back,.tour-dismiss,#workspace-guide button,.workspace-login-card #workspace-use-account){background:var(--a-surface)!important;color:var(--a-accent)!important;border-color:var(--a-line)!important}
+body #workspace-guide #workspace-guide-next{background:var(--a-accent)!important;color:var(--a-button-text)!important}
+body :is(#toast,.apple-modal .apple-control){background:var(--a-surface)!important;color:var(--a-accent)!important;border-color:var(--a-line)!important}
+body footer,body .breadcrumbs{color:var(--a-muted)!important}
+body .apple-table-tools td,body table td{color:var(--a-text)!important}
+body input[type=checkbox]{min-height:24px;width:24px;accent-color:var(--a-accent)}
+body .apple-tools button:first-child{min-width:44px}
+body #tracker.apple-detail-open{position:fixed!important;inset:0 0 0 auto;width:min(100vw,490px);height:100dvh;overflow:auto!important;z-index:110;background:var(--a-surface)!important;border:1px solid var(--a-line);border-radius:18px 0 0 18px;box-shadow:-16px 0 50px rgba(0,0,0,.3)!important;padding:clamp(16px,3vw,28px);overscroll-behavior:contain}
+
+/* Preserve native hidden state across all responsive display rules. */
+html body [hidden]{display:none!important}
+
+html body.workspace-locked :is(.apple-bottom,.apple-tabs,.apple-tabbar,.apple-bar),html body[data-workspace-locked] :is(.apple-bottom,.apple-tabs,.apple-tabbar,.apple-bar),html body[data-access="locked"] :is(.apple-bottom,.apple-tabs,.apple-tabbar,.apple-bar){display:none!important}
+
+.apple-quick-theme{min-height:44px!important;min-width:76px;padding:8px 11px!important;border:1px solid var(--apple-border,#d8d8df)!important;border-radius:10px!important;white-space:nowrap;font-weight:600;flex:0 0 auto!important}
+.apple-quick-theme:focus-visible{outline:3px solid var(--apple-accent,#0071e3)!important;outline-offset:2px}
+
+/* Guided walkthrough: non-modal coachmark never intercepts target clicks. */
+html body dialog.guided-tour-panel[open]{position:fixed!important;inset:auto 16px 16px auto!important;margin:0!important;width:min(420px,calc(100vw - 32px))!important;max-height:min(42dvh,390px)!important;height:auto!important;overflow:auto!important;z-index:180!important;box-shadow:0 12px 38px #0004!important;border:1px solid var(--a-line)!important;background:var(--a-glass)!important;backdrop-filter:blur(16px);padding:14px!important}
+html body dialog.guided-tour-panel.guide-panel-upper[open]{inset:16px auto auto 16px!important}
+html body dialog.guided-tour-panel :is(h2,p,.tour-progress,.workspace-guide-copy){color:var(--a-text)!important;background:transparent!important;margin-block:4px!important;line-height:1.35!important}
+html body dialog.guided-tour-panel :is(.tour-actions,.workspace-guide-actions){display:flex!important;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+html body dialog.guided-tour-panel button{min-height:44px;padding:6px 10px!important}
+html body .guide-spotlight-target{outline:4px solid #0071E3!important;outline-offset:4px!important;scroll-margin:100px;box-shadow:0 0 0 8px #0071e333!important}
+html[data-theme=dark] body .guide-spotlight-target{outline-color:#0A84FF!important}
+html body .guide-click-marker{position:fixed;z-index:170;background:#0071E3!important;color:white!important;border:1px solid white;padding:4px 8px;border-radius:9px;font-size:12px;font-weight:750;pointer-events:none;white-space:nowrap;box-shadow:0 2px 10px #0003}
+@media(max-width:767px){
+ html body dialog.guided-tour-panel[open]{inset:auto 8px calc(60px + env(safe-area-inset-bottom)) 8px!important;width:auto!important;max-height:34dvh!important}
+ html body dialog.guided-tour-panel.guide-panel-upper[open]{inset:8px 8px auto 8px!important}
+ html body dialog.guided-tour-panel button{font-size:12px!important}
+}
