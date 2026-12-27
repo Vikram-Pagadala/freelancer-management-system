@@ -2,9 +2,9 @@
 
 ![Fieldwork logo](logo.svg)
 
-Fieldwork is a **local-only, sample-data freelancer studio dashboard** built with static HTML, CSS and native JavaScript modules. It is a GitHub Pages-friendly example project for learning workflows, relational data, browser persistence and basic financial arithmetic.
+Fieldwork is a **freelancer studio dashboard** built with static HTML, CSS and native JavaScript modules. It is a GitHub Pages-friendly open-source workspace for project operations, appointments and reports.
 
-> **Demo only.** Use synthetic labels and descriptions. Do not enter real client information, confidential projects, actual billing records or payment details. No accounts, backend, payment processing, tax calculations or legally valid invoices are provided.
+> **Sample records & browser-local access.** Use synthetic labels and descriptions. Do not enter real client information, confidential projects, actual billing records or payment details. The public sample sign-in is not secure authentication. No backend, payment processing, live appointments, tax calculations or legally valid invoices are provided.
 
 ## Workflows
 
@@ -13,6 +13,8 @@ Fieldwork is a **local-only, sample-data freelancer studio dashboard** built wit
 | Overview | Active projects, deadline tracker, time totals and unbilled estimates |
 | Clients | Create/edit/delete sample client labels with linked-project protection |
 | Projects | Client association, due date, rate in integer USD cents, planning/active/completed/paused status |
+| Appointments | Schedule local online or physical meetings linked to projects; validate date, time, duration and overlaps |
+| Locations | Illustrated studio map and location list, including online meetings; no external tracking or real directions |
 | Milestones | Track deliverables, mark done/reopen, filter and search |
 | Time log | Record minutes and dates, snapshot rates, edit or delete unbilled entries |
 | Invoice drafts | Capture all unbilled entries for one project; maintain immutable line totals and prevent duplicate billing |
@@ -29,7 +31,7 @@ No runtime dependencies or build step needed. Use a local HTTP server for ES mod
 
     python3 -m http.server 8000
 
-Open http://localhost:8000 and explore the sample data. Browser localStorage is used only on this device and origin; the reset control restores the sample records. The app uses in-memory changes if browser storage is unavailable. No data is sent or shared across users or devices.
+Open http://localhost:8000 and sign in with the public sample credentials: email `admin@fieldwork.com`, password `Admin#3696`. Sign out clears the tab session. The login screen is a browser-local navigation experience and not actual authentication. Use the same credentials on [GitHub Pages](https://vikram-pagadala.github.io/freelancer-management-system/). Browser localStorage is used only on this device and origin; the reset control restores the sample records. The app uses in-memory changes if browser storage is unavailable. No data is sent or shared across users or devices.
 
 Run automated checks with Node.js 20+:
 
@@ -44,10 +46,10 @@ Run automated checks with Node.js 20+:
 
 ## Feature guide
 
-All ten workflows in the table above are working, navigable views. List views have search and context-appropriate filters; the overview links directly to deadline planner, work history, reports and data manager.
+All twelve workflows in the table above are working, navigable views. List views have search and context-appropriate filters; the overview links directly to deadline planner, work history, reports and data manager.
 
 - To see the **deadline planner**, create a sample milestone with today's, a past or a future due date and return to the planner. Completed work is excluded from overdue counts. No alarms or outbound reminders are sent.
-- **Work history** records successful browser-local changes with record kind, ID, timestamp and action. The newest 120 entries are retained; status changes show previous and current status. Free-text fields are not copied to the log. The log is mutable local demo state, not a production audit mechanism.
+- **Work history** records successful browser-local changes with record kind, ID, timestamp and action. The newest 120 entries are retained; status changes show previous and current status. Free-text fields are not copied to the log. The log is mutable local sample state, not a production audit mechanism.
 - **Reports & export** shows project time, milestone completion, unbilled estimates, draft and ready values. Its CSV reflects the selected project and search filter. Amount columns are integer USD cents; text is escaped and leading spreadsheet formula indicators are neutralized.
 - **Data manager** shows counts, downloads a local sample JSON snapshot for inspection, and provides the same confirmed reset as the sidebar. Reset restores sample data and clears history. Import/restore from a file is not implemented.
 
@@ -58,29 +60,32 @@ All ten workflows in the table above are working, navigable views. List views ha
 - index.html / styles.css: responsive accessible workspace shell.
 - model.js: sample seed, pure state operations, validation, persistence and integer-cent calculations.
 - app.js: navigation, views and local CRUD dialogs; dynamic text is HTML-escaped.
-- tests.test.js: Node domain tests (including deadlines, local event history, CSV and project totals) and ten-view app entrypoint rendering smoke.
+- tests.test.js: Node domain tests (including deadlines, local event history, CSV and project totals) and twelve-view app entrypoint rendering smoke.
 - .github/workflows/tests.yml: CI tests.
 
-This sample intentionally has no authentication, encryption, database server, actual invoices, tax engine, customer contact fields or production security assurances. Do not deploy it for actual business administration.
+This workspace intentionally has no secure authentication, encryption, database server, actual invoices, tax engine, customer contact fields or production security assurances. Do not deploy it for actual business administration.
 
 ## Contribute
 
 Feedback, feature ideas and questions are welcome through GitHub Discussions; report reproducible bugs in Issues. Use synthetic records only. Read [CONTRIBUTING.md](CONTRIBUTING.md) and keep pull requests focused.
 
-Possible roadmap ideas (not claimed as open issues): date-range report filters, a print-friendly demo invoice, milestone reorder, keyboard accessibility regression automation, and a separately validated sample snapshot import.
+Possible roadmap ideas (not claimed as open issues): date-range report filters, a print-friendly sample invoice, milestone reorder, keyboard accessibility regression automation, and a separately validated sample snapshot import.
 
 MIT licensed. See [LICENSE](LICENSE).
 
 
 ## First-visit walkthrough and feature guide
 
-The first visit opens an interactive step-by-step guide. Choose Next or Back, skip/close at any time, or open the feature described in the current step. The **Explore guide** button lets you reopen it. Completion stays in your browser; clearing browser storage may show it again. The guide does not edit or submit records.
+After opening the sample workspace for the first time, an interactive step-by-step guide appears. Choose Next or Back, skip/close at any time, or open the feature described in the current step. The **Explore guide** button lets you reopen it. Completion stays in your browser; clearing browser storage may show it again. The guide does not edit or submit records.
 
 ### Welcome to Fieldwork
-Explore a freelancer workspace with supplied sample clients, projects and billing drafts. No real client data, accounts, payments, or live invoices; changes stay in this browser.
+Explore a freelancer workspace with supplied sample clients, projects and billing drafts. Only use sample records. No real client data, payments or live invoices; changes stay in this browser.
 
 ### Organize clients and projects
 Add a client label beginning with Demo Client, create a linked project with status/due date, and set a sample hourly rate in integer USD cents.
+
+### Plan appointments
+Create a project-linked meeting at a fixed local date/time and choose online or one of the illustrated meeting locations. Overlapping scheduled times are rejected. Nothing is sent or reserved externally.
 
 ### Plan deliverables
 Create milestones, update completion status and inspect rolling due-date buckets in Deadline planner. Completed work is not shown as overdue.

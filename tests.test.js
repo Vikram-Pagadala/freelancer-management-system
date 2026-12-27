@@ -44,16 +44,24 @@ test('local persistence and unavailable/corrupt storage recovery',()=>{
  assert.equal(M.persist(s,storage),true);assert.deepEqual(M.loadState(storage),s);
  assert.equal(M.loadState({getItem:()=>'{'}).clients.length,3);assert.equal(M.persist(s,null),false);
 });
-test('application entry module renders all ten views with synthetic records',async()=>{
- const elements=new Map(),events={};
- function element(id){if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',addEventListener(){},setAttribute(){},removeAttribute(){}});return elements.get(id);}
+test('application entry module renders all twelve views and the public sign-in flow',async()=>{
+ const elements=new Map(),events={},session=new Map();
+ function element(id){if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',value:'',events:{},addEventListener(type,fn){this.events[type]=fn},setAttribute(){},removeAttribute(){},focus(){this.focused=true}});return elements.get(id);}
  globalThis.document={getElementById:element,querySelectorAll:()=>[],title:''};
  globalThis.location={hash:'#dashboard'};
- globalThis.window={localStorage:{getItem:()=>null,setItem(){}},addEventListener:(name,fn)=>events[name]=fn};
+ globalThis.window={localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)},addEventListener:(name,fn)=>events[name]=fn};
  try{await import('./app.js');assert.match(element('content').innerHTML,/Studio overview/);assert.match(element('content').innerHTML,/Time by project/);assert.match(element('content').innerHTML,/Milestone status/);assert.match(element('content').innerHTML,/Project progress/);assert.match(element('content').innerHTML,/freelancer-management-system\/discussions/);
-  for(const [view,expected] of [['clients','Demo Client'],['projects','Brand refresh'],['milestones','Discovery'],['time','Brand research'],['invoices','INV-019'],['deadlines','Deadline planner'],['activity','Sample dataset initialized'],['reports','Project operational report'],['data','Local workspace inventory']]){
+  assert.match(element('content').innerHTML,/From brief to delivery/);assert.match(element('content').innerHTML,/Upcoming appointments/);
+  assert.equal(element('workspace').hidden,true);assert.equal(element('entry').hidden,false);
+  element('login-email').value='admin@fieldwork.com';element('login-password').value='wrong';
+  element('signin').events.submit({preventDefault(){}});assert.equal(element('workspace').hidden,true);assert.match(element('login-error').textContent,/sample email/);
+  element('login-password').value='Admin#3696';element('signin').events.submit({preventDefault(){}});
+  assert.equal(element('workspace').hidden,false);assert.equal(element('entry').hidden,true);assert.equal(element('login-password').value,'');assert.equal(session.get('fieldwork-public-session.v1'),'open');
+
+  for(const [view,expected] of [['clients','Demo Client'],['projects','Brand refresh'],['meetings','Creative review'],['locations','Studio map'],['milestones','Discovery'],['time','Brand research'],['invoices','INV-019'],['deadlines','Deadline planner'],['activity','Sample dataset initialized'],['reports','Project operational report'],['data','Local workspace inventory']]){
     location.hash='#'+view;events.hashchange();assert.match(element('content').innerHTML,new RegExp(expected));
   }
+  element('signout').events.click();assert.equal(element('workspace').hidden,true);assert.equal(element('entry').hidden,false);assert.equal(session.size,0);
  }finally{delete globalThis.document;delete globalThis.location;delete globalThis.window;}
 });
 test('deadline planner distinguishes overdue, due today, next 7 days, and completed',()=>{
@@ -121,4 +129,31 @@ test('first-visit walkthrough opens, advances, closes, persists, reopens and lin
  node('tour-next').click();node('tour-explore').click();assert.equal(node('tour-dialog').open,false);assert.ok(found[0].includes(config.steps[1][2]));
  node('tour-open').click();for(let i=0;i<config.steps.length;i++)node('tour-next').click();assert.equal(node('tour-dialog').open,false);
  node('tour-open').click();let prevented=false;node('tour-dialog').events.cancel({preventDefault(){prevented=true}});assert.ok(prevented);assert.equal(node('tour-dialog').open,false);
+});
+
+test('public sample credentials match email case-insensitively and password exactly',()=>{
+ assert.equal(M.validSampleAccess('ADMIN@FIELDWORK.COM','Admin#3696'),true);
+ assert.equal(M.validSampleAccess(' admin@fieldwork.com ','Admin#3696'),true);
+ assert.equal(M.validSampleAccess('admin@another.com','Admin#3696'),false);
+ assert.equal(M.validSampleAccess('admin@fieldwork.com','admin#3696'),false);
+});
+test('appointment workflow validates date, project, appointment location, time and overlapping slots',()=>{
+ let s=sample();const initial={projectId:'PRO-004',title:'Scope review',date:M.shiftDate(2,base),time:'14:00',duration:30,locationId:'online',status:'Scheduled'};
+ s=M.saveMeeting(s,initial);const meeting=s.meetings.at(-1);
+ assert.throws(()=>M.saveMeeting(s,{...initial,time:'14:15'}),/overlaps/);
+ assert.throws(()=>M.saveMeeting(s,{...initial,time:'23:55'}),/same calendar date/);
+ assert.throws(()=>M.saveMeeting(s,{...initial,date:'2026-02-30'}),/valid calendar/);
+ assert.throws(()=>M.saveMeeting(s,{...initial,locationId:'real-address'}),/location/);
+ assert.throws(()=>M.saveMeeting(s,{...initial,projectId:'unknown'}),/Project does not exist/);
+ assert.throws(()=>M.saveMeeting(s,{...initial,duration:3}),/whole number/);
+ s=M.saveMeeting(s,{...meeting,status:'Cancelled'},meeting.id);
+ s=M.saveMeeting(s,initial);assert.equal(s.meetings.filter(m=>m.title==='Scope review').length,2);
+ const previous=s;s=M.deleteMeeting(s,meeting.id);s=M.recordChanges(previous,s);assert.equal(s.history[0].kind,'Appointment');assert.equal(s.history[0].action,'Deleted');
+});
+test('legacy workspace records survive appointment migration and new appointments persist',()=>{
+ const original=sample();delete original.meetings;
+ let store=new Map([[M.STORAGE_KEY,JSON.stringify(original)]]);const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ let migrated=M.loadState(storage);assert.equal(migrated.clients.length,original.clients.length);assert.deepEqual(migrated.meetings,[]);
+ migrated=M.saveMeeting(migrated,{projectId:'PRO-004',title:'Review',date:base,time:'10:00',duration:30,locationId:'studio',status:'Scheduled'});
+ assert.equal(M.persist(migrated,storage),true);assert.deepEqual(M.loadState(storage).meetings,migrated.meetings);
 });

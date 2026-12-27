@@ -3,6 +3,15 @@ export const VERSION=1, STORAGE_KEY='freelance-studio.v1';
 export const PROJECT_STATUS=['Active','Planning','Completed','Paused'];
 export const MILESTONE_STATUS=['To do','In progress','Done'];
 export const INVOICE_STATUS=['Draft','Ready'];
+export const MEETING_STATUS=['Scheduled','Completed','Cancelled'];
+export const MEETING_LOCATIONS=[
+  {id:'online',name:'Online meeting',x:0,y:0,description:'Remote discussion · no invite is sent'},
+  {id:'studio',name:'Studio meeting room',x:28,y:37,description:'Studio workspace · illustrative'},
+  {id:'cowork',name:'Coworking lounge',x:64,y:26,description:'Shared workspace · illustrative'},
+  {id:'review',name:'Review room',x:73,y:73,description:'Client review space · illustrative'}
+];
+export function validSampleAccess(email,password){return String(email??'').trim().toLowerCase()==='admin@fieldwork.com'&&password==='Admin#3696'}
+
 const fail=message=>{throw new Error(message)};
 const copy=state=>JSON.parse(JSON.stringify(state));
 const required=(value,label,max=70)=>{
@@ -58,6 +67,10 @@ export function seed(base=today()){
       {id:'TIM-017',projectId:'PRO-005',description:'Data mockups',date:base,minutes:240,rateCents:11000},
       {id:'TIM-018',projectId:'PRO-007',description:'Template delivery',date:shiftDate(-8,base),minutes:120,rateCents:6500}
     ],
+    meetings:[
+      {id:'MTG-020',projectId:'PRO-004',title:'Creative review',date:shiftDate(1,base),time:'10:00',duration:30,locationId:'online',status:'Scheduled'},
+      {id:'MTG-021',projectId:'PRO-005',title:'Dashboard feedback',date:shiftDate(3,base),time:'14:00',duration:60,locationId:'studio',status:'Scheduled'}
+    ],
     invoices:[{id:'INV-019',clientId:'CLI-001',clientName:'Demo Client — Atlas Studio',projectId:'PRO-007',projectName:'Social templates',created:shiftDate(-7,base),status:'Ready',lines:[{entryId:'TIM-018',description:'Template delivery',date:shiftDate(-8,base),minutes:120,rateCents:6500,amountCents:13000}]}]
   };
 }
@@ -85,7 +98,7 @@ export function saveProject(state,fields,id=null){
 }
 export function deleteProject(state,id){
   get(state.projects,id,'Project');
-  if(state.milestones.some(x=>x.projectId===id)||state.entries.some(x=>x.projectId===id)||state.invoices.some(x=>x.projectId===id))fail('Remove linked milestones, time entries and drafts before deleting a project.');
+  if(state.milestones.some(x=>x.projectId===id)||state.entries.some(x=>x.projectId===id)||state.invoices.some(x=>x.projectId===id)||(state.meetings||[]).some(x=>x.projectId===id))fail('Remove linked milestones, time entries, meetings and drafts before deleting a project.');
   const s=copy(state);s.projects=s.projects.filter(x=>x.id!==id);return s;
 }
 export function saveMilestone(state,fields,id=null){
@@ -121,6 +134,19 @@ export function deleteInvoice(state,id){
   const invoice=get(state.invoices,id,'Invoice');if(invoice.status!=='Draft')fail('Switch this invoice back to Draft before deleting it.');
   const s=copy(state);s.invoices=s.invoices.filter(i=>i.id!==id);return s;
 }
+function meetingStart(time){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time??''))fail('Choose a valid time.');const [h,m]=time.split(':').map(Number);return h*60+m}
+export function saveMeeting(state,fields,id=null){
+  const s=copy(state);s.meetings??=[];get(s.projects,fields.projectId,'Project');
+  const title=required(fields.title,'Appointment title',70),date=dateValue(fields.date,'Appointment date'),start=meetingStart(fields.time);
+  const duration=num(fields.duration,'Duration',15,120),status=choice(fields.status,MEETING_STATUS,'appointment status');
+  if(start+duration>1440)fail('The appointment must finish on the same calendar date.');
+  if(!MEETING_LOCATIONS.some(l=>l.id===fields.locationId))fail('Choose a valid meeting location.');
+  if(status==='Scheduled'&&s.meetings.some(m=>m.id!==id&&m.date===date&&m.status==='Scheduled'&&start<meetingStart(m.time)+m.duration&&meetingStart(m.time)<start+duration))fail('This time overlaps another scheduled appointment.');
+  const meeting={projectId:fields.projectId,title,date,time:fields.time,duration,locationId:fields.locationId,status};
+  if(id)Object.assign(get(s.meetings,id,'Appointment'),meeting);else s.meetings.push({id:next(s,'MTG'),...meeting});
+  return s;
+}
+export function deleteMeeting(state,id){get(state.meetings||[],id,'Appointment');const s=copy(state);s.meetings=s.meetings.filter(x=>x.id!==id);return s}
 export function metrics(state){
   return {active:state.projects.filter(p=>p.status==='Active').length,clients:state.clients.length,openMilestones:state.milestones.filter(m=>m.status!=='Done').length,
     minutes:state.entries.reduce((x,e)=>x+e.minutes,0),unbilledCents:unbilled(state).reduce((x,e)=>x+centsForMinutes(e.minutes,e.rateCents),0),
@@ -135,8 +161,10 @@ export function loadState(storage){
     if(parsed.milestones.some(m=>!parsed.projects.some(p=>p.id===m.projectId)))return seed();
     if(parsed.entries.some(e=>!parsed.projects.some(p=>p.id===e.projectId)||!Number.isInteger(e.minutes)||e.minutes<1||e.minutes>1440||!Number.isInteger(e.rateCents)||e.rateCents<0||e.rateCents>10000000))return seed();
     if(parsed.invoices.some(i=>!Array.isArray(i.lines)||!parsed.clients.some(c=>c.id===i.clientId)||!parsed.projects.some(p=>p.id===i.projectId)||i.lines.some(l=>!parsed.entries.some(e=>e.id===l.entryId)||!Number.isInteger(l.amountCents))))return seed();
+    if(!Array.isArray(parsed.meetings))parsed.meetings=[];
+    parsed.meetings=parsed.meetings.filter(m=>{try{dateValue(m.date);meetingStart(m.time);return typeof m.id==='string'&&typeof m.title==='string'&&m.title.length>0&&m.title.length<=70&&parsed.projects.some(p=>p.id===m.projectId)&&Number.isInteger(m.duration)&&m.duration>=15&&m.duration<=120&&meetingStart(m.time)+m.duration<=1440&&MEETING_LOCATIONS.some(l=>l.id===m.locationId)&&MEETING_STATUS.includes(m.status)}catch{return false}});
     if(!Array.isArray(parsed.history))parsed.history=[];
-    parsed.history=parsed.history.filter(h=>h && typeof h.at==='string' && Number.isFinite(Date.parse(h.at)) && ['Client','Project','Milestone','Time entry','Invoice','Workspace'].includes(h.kind) && ['Created','Updated','Deleted','Status changed','Reset'].includes(h.action) && typeof h.id==='string' && typeof h.detail==='string').slice(0,120);
+    parsed.history=parsed.history.filter(h=>h && typeof h.at==='string' && Number.isFinite(Date.parse(h.at)) && ['Client','Project','Milestone','Time entry','Invoice','Appointment','Workspace'].includes(h.kind) && ['Created','Updated','Deleted','Status changed','Reset'].includes(h.action) && typeof h.id==='string' && typeof h.detail==='string').slice(0,120);
     return parsed;
   }catch{return seed()}
 }
@@ -156,8 +184,8 @@ export function deadlineRows(state, asOf=today()){
 /** A bounded local activity feed, not a secured audit trail. */
 export function recordChanges(before, after, at=new Date().toISOString()){
   const stamp=new Date(at).toISOString(), events=[];
-  for(const [key,kind] of [['clients','Client'],['projects','Project'],['milestones','Milestone'],['entries','Time entry'],['invoices','Invoice']]){
-    const previous=new Map(before[key].map(x=>[x.id,x])),current=new Map(after[key].map(x=>[x.id,x]));
+  for(const [key,kind] of [['clients','Client'],['projects','Project'],['milestones','Milestone'],['entries','Time entry'],['invoices','Invoice'],['meetings','Appointment']]){
+    const previous=new Map((before[key]||[]).map(x=>[x.id,x])),current=new Map((after[key]||[]).map(x=>[x.id,x]));
     for(const [id,next] of current){
       const prior=previous.get(id);
       if(!prior) events.push({at:stamp,kind,id,action:'Created',detail:'New demo record'});

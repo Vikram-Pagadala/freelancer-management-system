@@ -1,7 +1,7 @@
 /* Accessible, browser-local first-visit product tour. No external dependencies. */
 (function(){
   'use strict';
-  const config={"key": "fieldwork-tour.v1", "mode": "anchor", "steps": [["Welcome to Fieldwork", "Explore a freelancer workspace with supplied sample clients, projects and billing drafts. No real client data, accounts, payments, or live invoices; changes stay in this browser.", "dashboard"], ["Organize clients and projects", "Add a client label beginning with Demo Client, create a linked project with status/due date, and set a sample hourly rate in integer USD cents.", "clients"], ["Plan deliverables", "Create milestones, update completion status and inspect rolling due-date buckets in Deadline planner. Completed work is not shown as overdue.", "milestones"], ["Log sample work", "Record a project, date and minutes in Time log. Existing entries retain their snapshotted rate; selection and search narrow the list.", "time"], ["Review invoice drafts", "Generate a sample draft from unbilled entries. View details, mark Ready or return it to Draft. Linked entries are locked, and nothing is sent or charged.", "invoices"], ["Explore reports and data", "Inspect local Work history, view filtered operational totals and download exact-cent CSV from Reports. Data manager downloads an inspection-only JSON snapshot and offers a confirmed reset.", "reports"]]};
+  const config={"key": "fieldwork-tour.v1", "mode": "anchor", "steps": [["Welcome to Fieldwork", "Explore a freelancer workspace with supplied sample clients, projects and billing drafts. Only use sample records. No real client data, payments, or live invoices; changes stay in this browser.", "dashboard"], ["Organize clients and projects", "Add a client label beginning with Demo Client, create a linked project with status/due date, and set a sample hourly rate in integer USD cents.", "clients"], ["Plan appointments", "Create a local meeting for a project, choose online or a studio location, and check for overlapping slots. No invitation or booking is sent.", "meetings"], ["Plan deliverables", "Create milestones, update completion status and inspect rolling due-date buckets in Deadline planner. Completed work is not shown as overdue.", "milestones"], ["Log sample work", "Record a project, date and minutes in Time log. Existing entries retain their snapshotted rate; selection and search narrow the list.", "time"], ["Review invoice drafts", "Generate a sample draft from unbilled entries. View details, mark Ready or return it to Draft. Linked entries are locked, and nothing is sent or charged.", "invoices"], ["Explore reports and data", "Inspect local Work history, view filtered operational totals and download exact-cent CSV from Reports. Data manager downloads an inspection-only JSON snapshot and offers a confirmed reset.", "reports"]]};
   const init=(doc,win)=>{
     const $=id=>doc.getElementById(id),dialog=$('tour-dialog'),opener=$('tour-open');
     if(!dialog||!opener)return;
@@ -37,7 +37,10 @@
       }else if(returnTo&&typeof returnTo.focus==='function'&&returnTo!==doc.body){returnTo.focus()}
       else opener.focus();
     });
-    if(!seen())open();
+    const workspace=$('workspace');
+    const openFirst=()=>{if(!seen()&&(!workspace||!workspace.hidden))open()};
+    doc.addEventListener?.('fieldwork:workspace-open',openFirst);
+    openFirst();
     return {open,finish,current:()=>current};
   };
   if(typeof module!=='undefined'&&module.exports)module.exports={config,init};
