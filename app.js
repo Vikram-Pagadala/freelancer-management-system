@@ -1,4 +1,4 @@
-import * as M from './model.js';
+import * as M from './model.js?v=20261227-r2';
 const $=id=>document.getElementById(id);
 let storage;try{storage=window.localStorage}catch{storage=null}
 let state=M.loadState(storage), view='dashboard', action=null, filter='', query='';
