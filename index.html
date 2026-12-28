@@ -5,7 +5,7 @@
  <meta name="description" content="Fieldwork is an the independent-work studio for client projects, milestones, scheduling and invoice drafts.">
  <meta name="color-scheme" content="light"><title>Fieldwork — Freelancer studio</title>
  <link rel="stylesheet" href="./styles.css?v=20261227-r2">
-<link rel="icon" type="image/svg+xml" href="./mark.svg"><script src="apple-theme.js?v=20261227-apple-toggle"></script><link rel="stylesheet" href="apple.css?v=20261227-apple-toggle"></head>
+<link rel="icon" type="image/svg+xml" href="./mark.svg"><script src="apple-theme.js?v=20261227-apple-toggle"></script><link rel="stylesheet" href="apple.css?v=20261227-apple-toggle"><link rel="stylesheet" href="./wa-drafts.css?v=20261229"></head>
 <body>
  <a class="skip" id="skip-workspace" href="#main" hidden>Skip to content</a>
  <section class="entry" id="entry" aria-labelledby="entry-title">
@@ -46,7 +46,7 @@
   <div class="side-foot"><div class="demo-badge"><span></span> LOCAL WORKSPACE</div><p>Sample records stay on this device. No live billing, booking or secure accounts.</p><button class="reset" id="reset" type="button">↻ Reset sample data</button><a href="https://github.com/Vikram-Pagadala/freelancer-management-system" class="source">View source ↗</a><button class="secondary" id="signout" type="button">Sign out</button></div>
  </aside>
  <main class="main" id="main" tabindex="-1">
-  <header class="topbar"><div><span>Studio workspace</span><b>/</b><span id="crumb">Overview</span></div><span class="date-tag" id="date"></span><button id="tour-open" type="button" class="secondary">? Explore guide</button><span class="avatar" aria-label="Sample workspace administrator">A</span></header>
+  <header class="topbar"><div><span>Studio workspace</span><b>/</b><span id="crumb">Overview</span></div><span class="date-tag" id="date"></span><button id="tour-open" type="button" class="secondary">? Explore guide</button><span class="avatar" aria-label="Sample workspace administrator">A</span></header><div class="wa-drafts-card" id="wa-drafts-card" role="region" aria-label="Communication drafts"><div class="wa-drafts-intro"><span aria-hidden="true" class="wa-drafts-icon">▤</span><div><strong>Message drafts</strong><span id="wa-drafts-context">Prepare a helpful update without sharing records.</span></div></div><button id="wa-drafts-open" type="button">✆ WhatsApp drafts</button></div>
   <div class="content">
    <div class="notice" role="note"><b>✳ &nbsp; Sample-data workspace</b><span>Use sample client labels only. Changes stay in this browser; no invoices are sent or charged.</span></div>
    <div id="content"></div>
@@ -65,5 +65,5 @@
  <div class="tour-actions"><button id="tour-skip" type="button" class="tour-dismiss">Skip guide</button><div><button id="tour-back" type="button" class="tour-back">← Back</button><button id="tour-next" type="button" class="tour-next">Next →</button></div></div>
 </dialog>
 <script src="./tour.js?v=20261227-apple-guide2" defer></script>
-<script defer src="apple-ui.js?v=20261227-apple-toggle"></script></body>
+<script defer src="apple-ui.js?v=20261227-apple-toggle"></script><dialog id="wa-draft-dialog" aria-labelledby="wa-draft-heading"><div class="wa-draft-head"><div><p class="wa-eyebrow">COMMUNICATION · LOCAL DRAFTS</p><h2 id="wa-draft-heading">Prepare a message</h2></div><button type="button" id="wa-close" aria-label="Close message drafts">×</button></div><p>Choose a general template, review it, then open WhatsApp to choose a recipient yourself. No messages are sent from this workspace.</p><label for="wa-template">Message purpose</label><select id="wa-template"></select><label for="wa-preview">Message preview (editable, local only)</label><textarea id="wa-preview" maxlength="400" rows="4" spellcheck="false" autocomplete="off"></textarea><p class="wa-note">Only unedited generic templates open in WhatsApp. Edited drafts can be copied manually. Never add actual personal, medical, financial, account or other sensitive details. WhatsApp receives the template once you open it.</p><div class="wa-draft-actions"><button id="wa-restore" type="button">Restore template</button><button id="wa-copy" type="button">Copy draft</button><button id="wa-send" type="button">Open WhatsApp ↗</button></div><p id="wa-draft-status" role="status" aria-live="polite">Ready to review. Nothing sent.</p></dialog><script type="module" src="./wa-drafts.mjs?v=20261229"></script></body>
 </html>

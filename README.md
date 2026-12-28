@@ -103,3 +103,7 @@ Inspect local Work history, view filtered operational totals and download exact-
 ## Welcome and live visual insights
 
 The original local SVG hero represents the studio workspace. Project progress, logged time and milestone status visualizations derive from current sample records. Share ideas and feedback via [GitHub Discussions](https://github.com/Vikram-Pagadala/freelancer-management-system/discussions); report reproducible bugs in Issues.
+
+## Communication drafts / WhatsApp
+
+Choose **WhatsApp drafts** near the top of the local workspace. The page suggests a generic message purpose based on the current workflow. Select a template, review, then choose **Open WhatsApp** to open the unedited template in WhatsApp and select a recipient yourself. Edit and copy a draft locally; edited drafts never enter the WhatsApp URL. No recipient is preset. Messages are not sent automatically, no API or webhook is used, and no record is accessed by the draft feature. Never enter personal, medical, employee, student, financial, account, or other sensitive information. The chosen fixed template is handed to WhatsApp only on your explicit click.
