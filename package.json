@@ -1,1 +1,13 @@
-{"name":"fieldwork-freelancer-management-system","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test tests.test.js wa-drafts.test.mjs","check":"node --check app.js && node --check model.js"},"engines":{"node":">=20"}}
+{
+  "name": "fieldwork-freelancer-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests.test.js wa-drafts.test.mjs workforce.test.mjs",
+    "check": "node --check app.js && node --check model.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
