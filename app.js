@@ -1,4 +1,4 @@
-import * as M from './model.js?v=20261227-r2';
+import * as M from './model.js?v=20261231-motion';
 const $=id=>document.getElementById(id);
 let storage;try{storage=window.localStorage}catch{storage=null}
 let state=M.loadState(storage), view='dashboard', action=null, filter='', query='';
@@ -120,7 +120,7 @@ function navigate(){
  const next=location.hash.slice(1);view=Object.hasOwn(views,next)?next:'dashboard';query='';filter='';render();
 }
 function notify(text){$('toast').textContent=text;if(window.setTimeout)window.setTimeout(()=>{if($('toast').textContent===text)$('toast').textContent=''},4000)}
-function update(next,message,reset=false){state=reset?next:M.recordChanges(state,next);const saved=M.persist(state,storage);render();notify(message+(saved?'':' (local storage unavailable; changes are in memory only)'))}
+function update(next,message,reset=false){state=reset?next:M.recordChanges(state,next);const saved=M.persist(state,storage);render();notify(message+(saved?'':' (local storage unavailable; changes are in memory only)'));globalThis.PortfolioMotion?.feedback($('toast'),saved?'success':'info');}
 const field=(label,name,value='',attrs='',note='')=>'<label class="field"><span>'+E(label)+'</span><input name="'+E(name)+'" value="'+E(value)+'" '+attrs+'>'+(note?'<small>'+E(note)+'</small>':'')+'</label>';
 const choose=(label,name,values,selected)=>'<label class="field"><span>'+E(label)+'</span><select name="'+E(name)+'">'+select(values,selected)+'</select></label>';
 const clientChoices=()=>state.clients.map(c=>[c.id,c.name]);

@@ -10,7 +10,7 @@ export const MEETING_LOCATIONS=[
   {id:'cowork',name:'Coworking lounge',x:64,y:26,description:'Shared workspace · illustrative'},
   {id:'review',name:'Review room',x:73,y:73,description:'Client review space · illustrative'}
 ];
-export function validSampleAccess(email,password){return String(email??'').trim().toLowerCase()==='admin@fieldwork.com'&&password==='Admin#3696'}
+export function validSampleAccess(email,password){return String(email??'').trim().toLowerCase()==='admin@fieldwork.com'&&password==='Admin#9999'}
 
 const fail=message=>{throw new Error(message)};
 const copy=state=>JSON.parse(JSON.stringify(state));

@@ -55,7 +55,7 @@ test('application entry module renders all twelve views and the public sign-in f
   assert.equal(element('workspace').hidden,true);assert.equal(element('entry').hidden,false);
   element('login-email').value='admin@fieldwork.com';element('login-password').value='wrong';
   element('signin').events.submit({preventDefault(){}});assert.equal(element('workspace').hidden,true);assert.match(element('login-error').textContent,/sample email/);
-  element('login-password').value='Admin#3696';element('signin').events.submit({preventDefault(){}});
+  element('login-password').value='Admin#9999';element('signin').events.submit({preventDefault(){}});
   assert.equal(element('workspace').hidden,false);assert.equal(element('entry').hidden,true);assert.equal(element('login-password').value,'');assert.equal(session.get('fieldwork-public-session.v1'),'open');
 
   for(const [view,expected] of [['clients','Demo Client'],['projects','Brand refresh'],['meetings','Creative review'],['locations','Studio map'],['milestones','Discovery'],['time','Brand research'],['invoices','INV-019'],['deadlines','Deadline planner'],['activity','Sample dataset initialized'],['reports','Project operational report'],['data','Local workspace inventory']]){
@@ -132,10 +132,11 @@ test('first-visit walkthrough opens, advances, closes, persists, reopens and lin
 });
 
 test('public sample credentials match email case-insensitively and password exactly',()=>{
- assert.equal(M.validSampleAccess('ADMIN@FIELDWORK.COM','Admin#3696'),true);
- assert.equal(M.validSampleAccess(' admin@fieldwork.com ','Admin#3696'),true);
- assert.equal(M.validSampleAccess('admin@another.com','Admin#3696'),false);
- assert.equal(M.validSampleAccess('admin@fieldwork.com','admin#3696'),false);
+ assert.equal(M.validSampleAccess('ADMIN@FIELDWORK.COM','Admin#9999'),true);
+ assert.equal(M.validSampleAccess('admin@fieldwork.com','Admin#3696'),false);
+ assert.equal(M.validSampleAccess(' admin@fieldwork.com ','Admin#9999'),true);
+ assert.equal(M.validSampleAccess('admin@another.com','Admin#9999'),false);
+ assert.equal(M.validSampleAccess('admin@fieldwork.com','admin#9999'),false);
 });
 test('appointment workflow validates date, project, appointment location, time and overlapping slots',()=>{
  let s=sample();const initial={projectId:'PRO-004',title:'Scope review',date:M.shiftDate(2,base),time:'14:00',duration:30,locationId:'online',status:'Scheduled'};
