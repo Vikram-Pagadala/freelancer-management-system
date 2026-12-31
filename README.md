@@ -31,7 +31,7 @@ No runtime dependencies or build step needed. Use a local HTTP server for ES mod
 
     python3 -m http.server 8000
 
-Open http://localhost:8000 and sign in with the public sample credentials: email `admin@fieldwork.com`, password `Admin#9999`. Sign out clears the tab session. The login screen is a browser-local navigation experience and not actual authentication. Use the same credentials on [GitHub Pages](https://vikram-pagadala.github.io/freelancer-management-system/). Browser localStorage is used only on this device and origin; the reset control restores the sample records. The app uses in-memory changes if browser storage is unavailable. No data is sent or shared across users or devices.
+Open http://localhost:8000 and sign in with the public sample credentials: email `admin@fieldwork.com`, password `Admin#9999`. On the entrance screen, select **Fill account details** in the Shared sample account card, then select **Open sample workspace →**. You can also type the shown credentials yourself. Sign out clears the tab session. The login screen is a browser-local navigation experience and not actual authentication. Use the same credentials on [GitHub Pages](https://vikram-pagadala.github.io/freelancer-management-system/). Browser localStorage is used only on this device and origin; the reset control restores the sample records. The app uses in-memory changes if browser storage is unavailable. No data is sent or shared across users or devices.
 
 Run automated checks with Node.js 20+:
 
