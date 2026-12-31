@@ -5,7 +5,16 @@
  <meta name="description" content="Fieldwork is an the independent-work studio for client projects, milestones, scheduling and invoice drafts.">
  <meta name="color-scheme" content="light"><title>Fieldwork — Freelancer studio</title>
  <link rel="stylesheet" href="./styles.css?v=20261227-r2">
-<link rel="icon" type="image/svg+xml" href="./mark.svg"><script src="apple-theme.js?v=20261227-apple-toggle"></script><link rel="stylesheet" href="apple.css?v=20261227-apple-toggle"><link rel="stylesheet" href="./wa-drafts.css?v=20261229"><link rel="stylesheet" href="./workforce.css?v=20261229-staff"><link rel="stylesheet" href="./motion.css?v=20261231-motion"><script defer src="./motion.js?v=20261231-motion"></script></head>
+<link rel="icon" type="image/svg+xml" href="./mark.svg"><script src="apple-theme.js?v=20261227-apple-toggle"></script><link rel="stylesheet" href="apple.css?v=20261227-apple-toggle"><link rel="stylesheet" href="./wa-drafts.css?v=20261229"><link rel="stylesheet" href="./workforce.css?v=20261229-staff"><link rel="stylesheet" href="./motion.css?v=20261231-motion"><script defer src="./motion.js?v=20261231-motion"></script><style>
+/* Shared sample-account panel: match the workspace entry pattern. */
+.workspace-login-card .workspace-account,.entry-card .workspace-account{display:grid;gap:10px;margin:16px 0 0;padding:12px;border:1px solid var(--apple-border,var(--a-line,#b7c8c3));border-radius:14px!important;color:var(--apple-ink,var(--a-text,#172a2c));box-shadow:none!important;overflow-wrap:anywhere}
+.workspace-login-card .workspace-account strong,.entry-card .workspace-account strong{font-size:1rem}
+.workspace-login-card .workspace-account code,.entry-card .workspace-account code{display:block;color:inherit;font-size:.86rem;line-height:1.5;background:transparent;padding:0}
+.workspace-login-card form button[type=submit],.entry-card form button[type=submit]{width:100%;min-height:46px;border-radius:14px!important}
+.workspace-login-card .workspace-account #workspace-use-account,.entry-card .workspace-account #workspace-use-account{display:block;width:100%;min-height:46px;padding:10px 12px;margin:4px 0 0;font:inherit;font-weight:700;border:1px solid var(--apple-border,var(--a-line,#b7c8c3))!important;background:transparent!important;color:var(--apple-ink,var(--a-text,#172a2c))!important;border-radius:12px!important;text-align:center;cursor:pointer}
+.entry-card .workspace-account #workspace-use-account:focus-visible{outline:3px solid var(--a-accent,#0071e3);outline-offset:3px}
+.entry-card .workspace-privacy{font-size:.78rem;color:var(--a-muted,var(--muted));line-height:1.55;margin:10px 0 0}
+</style></head>
 <body>
  <a class="skip" id="skip-workspace" href="#main" hidden>Skip to content</a>
  <section class="entry" id="entry" aria-labelledby="entry-title">
@@ -15,10 +24,10 @@
     <a class="entry-source" href="https://github.com/Vikram-Pagadala/freelancer-management-system">Explore the open-source project ↗</a>
   </div>
   <div class="entry-card"><span class="eyebrow">STUDIO ACCESS</span><h2>Welcome back.</h2><p class="sub">Sign in to explore the Fieldwork workspace.</p>
-    <form id="signin" novalidate><label class="field"><span>Email address</span><input id="login-email" name="email" type="email" autocomplete="username" required placeholder="admin@fieldwork.com"></label>
+    <form id="signin" novalidate><label class="field"><span>Email</span><input id="login-email" name="email" type="email" autocomplete="username" required placeholder="admin@fieldwork.com"></label>
     <label class="field"><span>Password</span><input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
-    <p class="error" id="login-error" role="alert" aria-live="polite"></p><button type="submit" class="primary">Open workspace →</button></form>
-    <details class="access-details"><summary>Public sample access</summary><p><code>admin@fieldwork.com</code><br><code>Admin#9999</code></p><p>Browser-local sample records. This sign-in is a navigation experience, not secure authentication. Never enter real client or financial data.</p></details>
+    <p class="error" id="login-error" role="alert" aria-live="polite"></p><button type="submit" class="primary">Open sample workspace →</button></form>
+    <div class="workspace-account" aria-label="Shared sample account"><strong>Shared sample account</strong><code>admin@fieldwork.com</code><code>Admin#9999</code><button type="button" id="workspace-use-account">Fill account details</button></div><p class="workspace-privacy">Browser-local sample records. This sign-in is a navigation experience, not secure authentication. Never enter real client or financial data.</p><script>document.getElementById('workspace-use-account').addEventListener('click',function(){document.getElementById('login-email').value='admin@fieldwork.com';document.getElementById('login-password').value='Admin#9999';document.getElementById('login-error').textContent='';document.getElementById('login-email').focus();});</script>
   </div>
  </section>
  <noscript><p>Fieldwork needs JavaScript to display its browser-local workspace.</p></noscript>
