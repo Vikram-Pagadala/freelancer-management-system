@@ -1,4 +1,4 @@
-/** Local-only, sample freelancer workspace domain model. Currency: USD cents. */
+/** Local-only, sample freelancer workspace domain model. Currency: INR paise. */
 export const VERSION=1, STORAGE_KEY='freelance-studio.v1';
 export const PROJECT_STATUS=['Active','Planning','Completed','Paused'];
 export const MILESTONE_STATUS=['To do','In progress','Done'];
@@ -35,10 +35,10 @@ function next(state,type){const n=state.sequence++;return type+'-'+String(n).pad
 export function today(){return new Date().toISOString().slice(0,10)}
 export function shiftDate(days,from=today()){const d=new Date(from+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
 export function centsForMinutes(minutes,rateCents){
-  num(minutes,'Minutes',1,1440);num(rateCents,'Hourly rate in cents',0,10000000);
+  num(minutes,'Minutes',1,1440);num(rateCents,'Hourly rate in paise',0,10000000);
   return Math.round(minutes*rateCents/60);
 }
-export const formatMoney=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+export const formatMoney=cents=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(cents/100);
 export function seed(base=today()){
   return {version:VERSION,sequence:50,history:[{at:base+'T00:00:00.000Z',kind:'Workspace',id:'DEMO',action:'Reset',detail:'Sample dataset initialized'}],
     clients:[
@@ -88,7 +88,7 @@ export function deleteClient(state,id){
 }
 export function saveProject(state,fields,id=null){
   const s=copy(state);get(s.clients,fields.clientId,'Client');
-  const project={clientId:fields.clientId,name:required(fields.name,'Project name'),rateCents:num(fields.rateCents,'Hourly rate in cents',0,10000000),status:choice(fields.status,PROJECT_STATUS,'project status'),due:dateValue(fields.due,'Due date')};
+  const project={clientId:fields.clientId,name:required(fields.name,'Project name'),rateCents:num(fields.rateCents,'Hourly rate in paise',0,10000000),status:choice(fields.status,PROJECT_STATUS,'project status'),due:dateValue(fields.due,'Due date')};
   if(id){
     const old=get(s.projects,id,'Project');
     if(old.clientId!==project.clientId&&s.invoices.some(i=>i.projectId===id))fail('A project with invoices cannot change client.');
@@ -198,7 +198,7 @@ export function recordChanges(before, after, at=new Date().toISOString()){
   }
   return {...after,history:[...events,...(before.history||[])].slice(0,120)};
 }
-/** Operational project summary in integer minutes/cents; no revenue or accounting claims. */
+/** Operational project summary in integer minutes/paise; no revenue or accounting claims. */
 export function projectReport(state,projectId=''){
   if(projectId)get(state.projects,projectId,'Project');
   return state.projects.filter(p=>!projectId||p.id===projectId).map(p=>{
@@ -207,7 +207,7 @@ export function projectReport(state,projectId=''){
   });
 }
 /** Escape CSV quotes/newlines and neutralize leading formula syntax in text cells. */
-export function projectReportCSV(rows){
+export function projectReportCSV(rows,{inrHeaders=false}={}){
   const keys=['id','name','client','status','due','completedMilestones','milestones','minutes','unbilledCents','draftCents','readyCents'];
   const cell=value=>{
     if(typeof value==='number')return String(value);
@@ -215,5 +215,5 @@ export function projectReportCSV(rows){
     if(/^[\s]*[=+\-@]/.test(text)||/^[\t\r\n]/.test(text))text="'"+text;
     return '"'+text.replaceAll('"','""')+'"';
   };
-  return keys.join(',')+'\r\n'+rows.map(row=>keys.map(k=>cell(row[k])).join(',')).join('\r\n')+'\r\n';
+  return (inrHeaders?keys.map(k=>k.replace(/Cents$/,'InrPaise')):keys).join(',')+'\r\n'+rows.map(row=>keys.map(k=>cell(row[k])).join(',')).join('\r\n')+'\r\n';
 }

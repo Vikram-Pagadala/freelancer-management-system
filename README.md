@@ -12,7 +12,7 @@ Fieldwork is a **freelancer studio dashboard** built with static HTML, CSS and n
 | --- | --- |
 | Overview | Active projects, deadline tracker, time totals and unbilled estimates |
 | Clients | Create/edit/delete sample client labels with linked-project protection |
-| Projects | Client association, due date, rate in integer USD cents, planning/active/completed/paused status |
+| Projects | Client association, due date, rate in integer INR paise, planning/active/completed/paused status |
 | Appointments | Schedule local online or physical meetings linked to projects; validate date, time, duration and overlaps |
 | Locations | Illustrated studio map and location list, including online meetings; no external tracking or real directions |
 | Milestones | Track deliverables, mark done/reopen, filter and search |
@@ -20,10 +20,10 @@ Fieldwork is a **freelancer studio dashboard** built with static HTML, CSS and n
 | Invoice drafts | Capture all unbilled entries for one project; maintain immutable line totals and prevent duplicate billing |
 | Deadline planner | Rolling UTC horizon, overdue/due-today/next-seven-days counts and editable linked work |
 | Work history | Bounded local activity records for successful creates, edits, deletes and status changes; not secured audit logs |
-| Reports & export | Filtered project operational totals and downloadable CSV with integer-cent estimates |
+| Reports & export | Filtered project operational totals and downloadable CSV with integer-paise estimates |
 | Data manager | Collection counts, local sample JSON snapshot download and confirmed sample reset |
 
-Invoice draft amounts use integer cents and per-line rounding: minutes × hourly rate cents ÷ 60. Marking a draft "Ready" does not send it or create a real bill. Switch back to Draft to delete and release linked entries. Existing time entries keep their original rate when a project's hourly rate changes.
+Invoice draft amounts use integer paise and per-line rounding: minutes × hourly rate paise ÷ 60. Marking a draft "Ready" does not send it or create a real bill. Switch back to Draft to delete and release linked entries. Existing time entries keep their original rate when a project's hourly rate changes.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ All twelve workflows in the table above are working, navigable views. List views
 
 - To see the **deadline planner**, create a sample milestone with today's, a past or a future due date and return to the planner. Completed work is excluded from overdue counts. No alarms or outbound reminders are sent.
 - **Work history** records successful browser-local changes with record kind, ID, timestamp and action. The newest 120 entries are retained; status changes show previous and current status. Free-text fields are not copied to the log. The log is mutable local sample state, not a production audit mechanism.
-- **Reports & export** shows project time, milestone completion, unbilled estimates, draft and ready values. Its CSV reflects the selected project and search filter. Amount columns are integer USD cents; text is escaped and leading spreadsheet formula indicators are neutralized.
+- **Reports & export** shows project time, milestone completion, unbilled estimates, draft and ready values. Its CSV reflects the selected project and search filter. Amount columns in the in-app export are integer INR paise (`InrPaise` suffix); programmatic CSV and JSON retain legacy `Cents` field names for compatibility but values represent paise. No FX conversion is applied; text is escaped and leading spreadsheet formula indicators are neutralized.
 - **Data manager** shows counts, downloads a local sample JSON snapshot for inspection, and provides the same confirmed reset as the sidebar. Reset restores sample data and clears history. Import/restore from a file is not implemented.
 
 **Not implemented:** file import, actual invoicing/payment, tax calculation, live notifications, user accounts, multi-device synchronization, secure auditing, backend storage or role management. These are considerations for a different production system; no inactive controls pretend to offer them.
@@ -58,7 +58,7 @@ All twelve workflows in the table above are working, navigable views. List views
 ## Architecture
 
 - index.html / styles.css: responsive accessible workspace shell.
-- model.js: sample seed, pure state operations, validation, persistence and integer-cent calculations.
+- model.js: sample seed, pure state operations, validation, persistence and integer-paise calculations.
 - app.js: navigation, views and local CRUD dialogs; dynamic text is HTML-escaped.
 - tests.test.js: Node domain tests (including deadlines, local event history, CSV and project totals) and twelve-view app entrypoint rendering smoke.
 - .github/workflows/tests.yml: CI tests.
@@ -82,7 +82,7 @@ After opening the sample workspace for the first time, an interactive step-by-st
 Explore a freelancer workspace with supplied sample clients, projects and billing drafts. Only use sample records. No real client data, payments or live invoices; changes stay in this browser.
 
 ### Organize clients and projects
-Add a client label beginning with Demo Client, create a linked project with status/due date, and set a sample hourly rate in integer USD cents.
+Add a client label beginning with Demo Client, create a linked project with status/due date, and set a sample hourly rate in integer INR paise.
 
 ### Plan appointments
 Create a project-linked meeting at a fixed local date/time and choose online or one of the illustrated meeting locations. Overlapping scheduled times are rejected. Nothing is sent or reserved externally.
@@ -97,7 +97,7 @@ Record a project, date and minutes in Time log. Existing entries retain their sn
 Generate a sample draft from unbilled entries. View details, mark Ready or return it to Draft. Linked entries are locked, and nothing is sent or charged.
 
 ### Explore reports and data
-Inspect local Work history, view filtered operational totals and download exact-cent CSV from Reports. Data manager downloads an inspection-only JSON snapshot and offers a confirmed reset.
+Inspect local Work history, view filtered operational totals and download exact-paise CSV from Reports. Data manager downloads an inspection-only JSON snapshot and offers a confirmed reset.
 
 
 ## Welcome and live visual insights

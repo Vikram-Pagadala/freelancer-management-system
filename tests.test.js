@@ -99,6 +99,8 @@ test('CSV report has stable headers, integer cents, escaped quotes and neutraliz
  const report=M.projectReport(sample(),'PRO-004');
  report[0].name='=1, "demo"';
  const csv=M.projectReportCSV(report);
+ assert.match(M.projectReportCSV(report,{inrHeaders:true}),/^id,name,client,status,due,completedMilestones,milestones,minutes,unbilledInrPaise,draftInrPaise,readyInrPaise/);
+ assert.equal(M.formatMoney(12345678),'₹1,23,456.78');
  assert.match(csv,/^id,name,client,status,due,completedMilestones,milestones,minutes,unbilledCents,draftCents,readyCents/);
  assert.ok(csv.includes("\"'=1, \"\"demo\"\"\""));
  assert.ok(csv.includes(',300,42500,0,0'));
