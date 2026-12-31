@@ -86,12 +86,9 @@ function listActivity(){
  const rows=events.map(h=>row([E(new Date(h.at).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})),titleCell(h.kind,h.id),E(h.action),E(h.detail)]));
  return head('Work history','Created, updated, deleted and status transitions in this browser.','history-info','How it works')+panel('Recent local activity',(state.history||[]).length+' recorded events · most recent first','',filterbar(['Client','Project','Milestone','Time entry','Invoice','Appointment','Workspace'].map(x=>[x,x]),'Record type')+table(['Date / time','Record','Action','Detail'],rows,'No activity matches. Create or update a sample record.'));
 }
-function listReports(){
- const summary=M.projectReport(state,filter).filter(p=>matches(p.name,p.client,p.status,p.id));
- const sum=k=>summary.reduce((a,p)=>a+p[k],0);
- const rows=summary.map(p=>row([titleCell(p.name,p.id),E(p.client),badge(p.status),E(fmtDate(p.due)),p.completedMilestones+'/'+p.milestones,E(minutes(p.minutes)),E(M.formatMoney(p.unbilledCents)),E(M.formatMoney(p.draftCents)),E(M.formatMoney(p.readyCents))]));
- return head('Reports & export','Project-level operational snapshots. Estimates only, not accounting or payments.','export-report','↓ Download CSV')+'<div class="stats">'+stat('Projects shown',summary.length,'Current report filter','▦')+stat('Logged time',minutes(sum('minutes')),'Across selected projects','◷')+stat('Unbilled estimate',M.formatMoney(sum('unbilledCents')),'Integer paise','₹')+stat('Invoice drafts',M.formatMoney(sum('draftCents')+sum('readyCents')),'Draft + ready, never sent','≡')+'</div>'+panel('Project operational report','CSV exports the same filtered rows. Currency columns are integer INR paise.','',filterbar(state.projects.map(p=>[p.id,p.name]),'Project')+table(['Project','Client','Status','Due','Milestones','Time','Unbilled','Drafts','Ready'],rows));
-}
+const reportFilters={};
+function listReports(){return '<div class="head"><div><span class="eyebrow">Independent work, organized</span><h1>Reports &amp; export</h1><p class="sub">Project operational report, time log and invoice drafts. Filter dated records; sample estimates only.</p></div></div>'+'<div id="rk-mount" class="report-kit"></div>';}
+
 function mapGraphic(){
  const locations=M.MEETING_LOCATIONS.filter(l=>l.id!=='online');
  return '<figure class="location-figure"><svg viewBox="0 0 320 190" role="img" aria-label="Illustrative campus map showing studio room, coworking lounge and review room"><rect width="320" height="190" rx="14" fill="#e5eee4"/><path d="M0 95 C90 75 160 115 320 85 M130 0 L160 190" stroke="#fff" stroke-width="19" fill="none"/><path d="M14 17H100V64H14zM181 10H296V53H181zM195 118H307V177H195zM12 122H103V174H12z" fill="#d0decf" stroke="#b9cdb8"/>'+locations.map((l,i)=>'<g transform="translate('+(l.x*3.2)+' '+(l.y*1.9)+')"><circle r="15" fill="#315b41" stroke="white" stroke-width="3"/><text text-anchor="middle" dy="4.5" fill="white" font-size="12" font-weight="700">'+(i+1)+'</text></g>').join('')+'</svg><figcaption>Illustrative layout · not real-world directions</figcaption></figure>';
@@ -113,7 +110,7 @@ function listData(){
 }
 const renderers={dashboard,clients:listClients,projects:listProjects,milestones:listMilestones,time:listTime,invoices:listInvoices,deadlines:listDeadlines,activity:listActivity,reports:listReports,data:listData,meetings:listMeetings,locations:listLocations};
 export function render(){
- $('content').innerHTML=renderers[view]();$('crumb').textContent=views[view];document.title=views[view]+' · Fieldwork';
+ $('content').innerHTML=renderers[view]();if(view==='reports')globalThis.ReportKit?.mount($('rk-mount'),globalThis.FieldworkReports(state,M),reportFilters);$('crumb').textContent=views[view];document.title=views[view]+' · Fieldwork';
  document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 function navigate(){

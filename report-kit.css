@@ -1,0 +1,28 @@
+/* Report styles are scoped to the report, separate from the host app. */
+.report-kit{min-width:0;max-width:100%;padding:clamp(16px,3vw,26px);border-radius:20px;background:var(--a-surface,var(--card,var(--paper,var(--cream,#fff))));color:var(--a-text,var(--text,inherit))}
+.report-kit h2{margin:0 0 8px}
+.rk-note,.rk-status{margin:8px 0;line-height:1.5;color:inherit;opacity:.86;font-size:.88rem}
+.rk-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:18px 0}
+.rk-field{display:grid;gap:5px;min-width:0;margin:0;font-weight:600;font-size:.82rem}
+.rk-field[hidden]{display:none!important}
+.rk-field input,.rk-field select{min-width:0;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:inherit;border:1px solid var(--a-line,var(--line,#9ca3af));border-radius:10px;padding:9px 10px;background:transparent;color:inherit}
+.rk-controls{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.rk-controls button{min-height:44px;max-width:100%;white-space:normal;font:inherit;font-weight:650;padding:9px 14px;border-radius:10px;border:1px solid var(--a-line,var(--line,#9ca3af));background:transparent;color:inherit;cursor:pointer}
+.rk-controls button:first-child{background:var(--a-accent,var(--accent));color:var(--a-button-text,var(--accent-on,#fff))}
+.rk-controls button:disabled{opacity:.55;cursor:not-allowed}
+.report-kit :is(button,input,select):focus-visible{outline:3px solid var(--a-accent,var(--accent,#0071e3));outline-offset:3px}
+.rk-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:16px 0}
+.rk-stat{min-width:0;overflow-wrap:anywhere;background:var(--a-soft,var(--row-surface,var(--bg,var(--back,#f4f5f7))));border-radius:13px;padding:12px}
+.rk-stat small,.rk-stat strong{display:block;line-height:1.4}
+.rk-stat strong{font-size:clamp(17px,2.4vw,24px);margin-top:5px}
+.rk-output{min-width:0;max-width:100%}
+.rk-table-wrap{width:100%;max-width:100%;overflow:auto}
+.rk-output table{width:100%;border-collapse:collapse;font-size:.85rem;table-layout:auto;text-align:left}
+.rk-output caption{text-align:left;font-weight:650;padding:8px 0}
+.rk-output :is(th,td){padding:11px 8px;border-bottom:1px solid var(--a-line,var(--line,#9ca3af));text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:normal}
+.rk-print-only{display:none}
+@media(max-width:1023px){.rk-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.rk-filters{grid-template-columns:minmax(0,1fr)}.rk-controls button{flex:1 1 140px}.rk-output table,.rk-output tbody,.rk-output tr,.rk-output td{display:block;width:100%;min-width:0}.rk-output thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.rk-output tr{padding:6px;margin:8px 0;background:var(--a-soft,var(--row-surface,var(--bg,var(--back,#f4f5f7))));border-radius:12px}.rk-output td{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;padding:7px 5px;border:0;overflow-wrap:anywhere}.rk-output td::before{content:attr(data-label);color:inherit;font-weight:650;min-width:0}.rk-output td[colspan]{display:block}.rk-output td[colspan]::before{content:none}}
+@media print{body.rk-printing>*:not(.rk-print-only){display:none!important}body.rk-printing{background:white!important;color:#111!important;display:block!important;overflow:visible!important}body.rk-printing>.rk-print-only{display:block!important;background:white!important;color:#111!important;position:static!important;width:100%!important;max-width:none!important;overflow:visible!important}body.rk-printing .rk-print-only *{color:#111!important;background:white!important;box-shadow:none!important}body.rk-printing .rk-table-wrap{overflow:visible!important}body.rk-printing .rk-output table{display:table!important;table-layout:fixed;width:100%!important;font-size:9pt}body.rk-printing .rk-output thead{display:table-header-group!important;position:static!important;clip-path:none!important}body.rk-printing .rk-output tbody{display:table-row-group!important}body.rk-printing .rk-output tr{display:table-row!important;break-inside:avoid}body.rk-printing .rk-output :is(td,th){display:table-cell!important;width:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;border-bottom:1px solid #ccc!important}body.rk-printing .rk-output td::before{content:none!important}}
+
+.rk-field select option{background:var(--a-surface,var(--card,var(--paper,var(--cream,#fff))));color:var(--a-text,var(--text,var(--ink,#1d1d1f)))}

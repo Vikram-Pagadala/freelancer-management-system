@@ -8,7 +8,7 @@
     ['Plan deliverables','Click “+ New milestone”. Choose a project, target date and status.','milestones','[data-action="new-milestone"]'],
     ['Log sample work','Click “+ Log time”. Choose a project/date and enter minutes.','time','[data-action="new-time"]'],
     ['Review invoice drafts','Click “+ Create draft”. Select a project with unbilled time; nothing is sent or charged.','invoices','[data-action="new-invoice"]'],
-    ['Explore reports','Click “↓ Download CSV” to export the filtered sample report. This is optional; Next never downloads anything.','reports','[data-action="export-report"]']
+    ['Explore reports','Choose a report, set inclusive dates and filters, then click Apply filters before Download CSV or Print / Save as PDF. Next never downloads anything.','reports','#rk-kind']
   ]};
   // Non-modal coachmark: routes are selected, but the guide never activates a record action.
   function makeSpotlight(doc,win,dialog){

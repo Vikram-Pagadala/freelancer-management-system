@@ -50,7 +50,7 @@ All twelve workflows in the table above are working, navigable views. List views
 
 - To see the **deadline planner**, create a sample milestone with today's, a past or a future due date and return to the planner. Completed work is excluded from overdue counts. No alarms or outbound reminders are sent.
 - **Work history** records successful browser-local changes with record kind, ID, timestamp and action. The newest 120 entries are retained; status changes show previous and current status. Free-text fields are not copied to the log. The log is mutable local sample state, not a production audit mechanism.
-- **Reports & export** shows project time, milestone completion, unbilled estimates, draft and ready values. Its CSV reflects the selected project and search filter. Amount columns in the in-app export are integer INR paise (`InrPaise` suffix); programmatic CSV and JSON retain legacy `Cents` field names for compatibility but values represent paise. No FX conversion is applied; text is escaped and leading spreadsheet formula indicators are neutralized.
+- **Reports & export** shows project time, milestone completion, unbilled estimates, draft and ready values. Its new report selector also offers dated time entries and invoice drafts, with matching date/status/group/search filters and print-only reporting. New CSV amount headings explicitly say INR paise; programmatic CSV and JSON retain legacy `Cents` field names for compatibility but values represent paise. No FX conversion is applied; text is escaped and leading spreadsheet formula indicators are neutralized.
 - **Data manager** shows counts, downloads a local sample JSON snapshot for inspection, and provides the same confirmed reset as the sidebar. Reset restores sample data and clears history. Import/restore from a file is not implemented.
 
 **Not implemented:** file import, actual invoicing/payment, tax calculation, live notifications, user accounts, multi-device synchronization, secure auditing, backend storage or role management. These are considerations for a different production system; no inactive controls pretend to offer them.
@@ -69,7 +69,7 @@ This workspace intentionally has no secure authentication, encryption, database 
 
 Feedback, feature ideas and questions are welcome through GitHub Discussions; report reproducible bugs in Issues. Use synthetic records only. Read [CONTRIBUTING.md](CONTRIBUTING.md) and keep pull requests focused.
 
-Possible roadmap ideas (not claimed as open issues): date-range report filters, a print-friendly sample invoice, milestone reorder, keyboard accessibility regression automation, and a separately validated sample snapshot import.
+Possible roadmap ideas (not claimed as open issues): a print-friendly sample invoice, milestone reorder, keyboard accessibility regression automation, and a separately validated sample snapshot import.
 
 MIT licensed. See [LICENSE](LICENSE).
 
@@ -123,3 +123,6 @@ The workforce area is browser-local and separate from other record models, inclu
 ## Interaction and accessibility
 
 Short press feedback, disclosure transitions and success/error feedback use one motion language in light and dark mode. Successful record changes use a small check reveal; informational and failed actions remain distinct. Reduced-motion preferences disable these effects. Native scrolling and keyboard workflows are preserved. No new library or backend is required.
+
+### Reports & exports
+Choose **Reports & export** in navigation. Select Project snapshot (due date), Time log (logged work date), or Invoice drafts (creation date). Set optional inclusive dates, status, group or search; select **Apply filters**. **Download CSV** and **Print / Save as PDF** export matching rows only; **Reset filters** restores all records. Project snapshot totals are lifetime totals for projects selected by due date, while time and invoice reports use actual dated transactions. Currency columns in CSV are integer INR paise; on screen display is ₹. No accounting/payment function is implied.

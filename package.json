@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests.test.js wa-drafts.test.mjs workforce.test.mjs",
+    "test": "node --test tests.test.js wa-drafts.test.mjs workforce.test.mjs report-kit.test.mjs",
     "check": "node --check app.js && node --check model.js"
   },
   "engines": {
